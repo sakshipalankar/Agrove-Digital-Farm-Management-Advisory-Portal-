@@ -1,10 +1,25 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { getProfile, saveProfile } from "../services/storage";
 
 function EditProfile() {
   const navigate = useNavigate();
+  const profile = getProfile();
+
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    // Blank fields keep their current value
+    saveProfile({
+      name: name.trim() || profile.name,
+      email: email.trim() || profile.email,
+      phone: phone.trim() || profile.phone,
+    });
+
     navigate("/profile");
   };
 
@@ -60,8 +75,9 @@ function EditProfile() {
             <input
               id="fullName"
               type="text"
-              defaultValue="Farmer"
-              required
+              placeholder="e.g. Your name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
             />
           </div>
 
@@ -74,8 +90,9 @@ function EditProfile() {
             <input
               id="email"
               type="email"
-              defaultValue="farmer@example.com"
-              required
+              placeholder="e.g. example@gmail.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
             />
           </div>
 
@@ -88,7 +105,9 @@ function EditProfile() {
             <input
               id="phone"
               type="tel"
-              defaultValue="+91 XXXXX XXXXX"
+              placeholder="e.g. +91 98765 43210"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
             />
           </div>
 

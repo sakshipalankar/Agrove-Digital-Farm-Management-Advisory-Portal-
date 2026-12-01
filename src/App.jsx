@@ -19,6 +19,7 @@ import EditActivity from "./pages/EditActivity";
 import EditProfile from "./pages/EditProfile";
 import ChangePassword from "./pages/ChangePassword";
 import Timeline from "./pages/Timeline";
+import Advisory from "./pages/Advisory";
 
 function App() {
   return (
@@ -48,6 +49,24 @@ function App() {
           element={
             <Layout>
               <Profile />
+            </Layout>
+          }
+        />
+
+        <Route
+          path="/edit-profile"
+          element={
+            <Layout>
+              <EditProfile />
+            </Layout>
+          }
+        />
+
+        <Route
+          path="/change-password"
+          element={
+            <Layout>
+              <ChangePassword />
             </Layout>
           }
         />
@@ -117,31 +136,25 @@ function App() {
           }
         />
 
+        {/* Timeline */}
         <Route
-  path="/edit-profile"
-  element={
-    <Layout>
-      <EditProfile />
-    </Layout>
-  }
-/>
+          path="/timeline"
+          element={
+            <Layout>
+              <Timeline />
+            </Layout>
+          }
+        />
 
-<Route
-  path="/change-password"
-  element={
-    <Layout>
-      <ChangePassword />
-    </Layout>
-  }
-/>
-<Route
-  path="/timeline"
-  element={
-    <Layout>
-      <Timeline />
-    </Layout>
-  }
-/>
+        {/* Advisory */}
+        <Route
+          path="/advisory"
+          element={
+            <Layout>
+              <Advisory />
+            </Layout>
+          }
+        />
 
       </Routes>
     </BrowserRouter>

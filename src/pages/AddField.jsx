@@ -1,10 +1,29 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { addField } from "../services/storage";
 
 function AddField() {
   const navigate = useNavigate();
 
+  const [name, setName] = useState("");
+  const [area, setArea] = useState("");
+  const [crop, setCrop] = useState("");
+  const [soil, setSoil] = useState("");
+
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    const cleanCrop = crop.trim();
+    const formattedCrop =
+      cleanCrop.charAt(0).toUpperCase() + cleanCrop.slice(1).toLowerCase();
+
+    addField({
+      name: name.trim(),
+      area: Number(area),
+      crop: formattedCrop,
+      soil,
+    });
+
     navigate("/fields");
   };
 
@@ -63,6 +82,8 @@ function AddField() {
               id="fieldName"
               type="text"
               placeholder="e.g. Main Field"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
               required
             />
 
@@ -83,6 +104,8 @@ function AddField() {
                 step="0.1"
                 min="0"
                 placeholder="e.g. 2.5"
+                value={area}
+                onChange={(e) => setArea(e.target.value)}
                 required
               />
 
@@ -105,6 +128,8 @@ function AddField() {
               id="crop"
               type="text"
               placeholder="e.g. Wheat"
+              value={crop}
+              onChange={(e) => setCrop(e.target.value)}
               required
             />
 
@@ -121,7 +146,8 @@ function AddField() {
             <select
               id="soil"
               required
-              defaultValue=""
+              value={soil}
+              onChange={(e) => setSoil(e.target.value)}
             >
               <option value="" disabled>
                 Select soil type

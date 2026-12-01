@@ -32,6 +32,11 @@ function Sidebar() {
             <span>Timeline</span>
           </NavLink>
 
+          <NavLink to="/advisory">
+            <span className="sidebar-icon">❖</span>
+            <span>Advisory</span>
+          </NavLink>
+
         </nav>
 
       </div>

@@ -1,13 +1,51 @@
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { getFieldById, updateField } from "../services/storage";
 
 function EditField() {
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const id = params.get("id");
+  const field = getFieldById(id);
+
+  const [name, setName] = useState(field?.name ?? "");
+  const [area, setArea] = useState(field?.area ?? "");
+  const [crop, setCrop] = useState(field?.crop ?? "");
+  const [soil, setSoil] = useState(field?.soil ?? "Black Soil");
+
+  if (!field) {
+    return (
+      <div className="add-field-page">
+        <section className="add-field-content">
+          <div className="form-intro">
+            <span>EDIT FIELD</span>
+            <h2>Field not found</h2>
+          </div>
+          <button
+            className="back-fields-button"
+            onClick={() => navigate("/fields")}
+          >
+            ← My Fields
+          </button>
+        </section>
+      </div>
+    );
+  }
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Backend will be connected later.
-    // For now, return to My Fields after saving.
+    const cleanCrop = crop.trim();
+    const formattedCrop =
+      cleanCrop.charAt(0).toUpperCase() + cleanCrop.slice(1).toLowerCase();
+
+    updateField(id, {
+      name: name.trim(),
+      area: Number(area),
+      crop: formattedCrop,
+      soil,
+    });
+
     navigate("/fields");
   };
 
@@ -46,7 +84,7 @@ function EditField() {
           <span>FIELD DETAILS</span>
 
           <h2>
-            Update Main Field
+            Update {field.name}
           </h2>
         </div>
 
@@ -66,7 +104,8 @@ function EditField() {
             <input
               id="fieldName"
               type="text"
-              defaultValue="Main Field"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
               required
             />
           </div>
@@ -87,7 +126,8 @@ function EditField() {
                 type="number"
                 step="0.1"
                 min="0"
-                defaultValue="2.5"
+                value={area}
+                onChange={(e) => setArea(e.target.value)}
                 required
               />
 
@@ -111,7 +151,8 @@ function EditField() {
             <input
               id="crop"
               type="text"
-              defaultValue="Wheat"
+              value={crop}
+              onChange={(e) => setCrop(e.target.value)}
               required
             />
 
@@ -128,7 +169,8 @@ function EditField() {
 
             <select
               id="soil"
-              defaultValue="Black Soil"
+              value={soil}
+              onChange={(e) => setSoil(e.target.value)}
               required
             >
 

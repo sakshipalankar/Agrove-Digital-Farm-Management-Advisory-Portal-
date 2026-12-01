@@ -1,7 +1,12 @@
 import { useNavigate } from "react-router-dom";
+import { getFields } from "../services/storage";
 
 function Fields() {
   const navigate = useNavigate();
+
+  const fields = getFields();
+  const totalArea = fields.reduce((sum, f) => sum + Number(f.area), 0);
+  const cropCount = new Set(fields.map((f) => f.crop)).size;
 
   return (
     <div className="fields-page">
@@ -27,7 +32,7 @@ function Fields() {
 
         <button
           className="fields-add-button"
-          onClick={() => navigate("/add-field")}
+         onClick={() => navigate(`/edit-field?id=${field.id}`)}
         >
           + Add New Field
         </button>
@@ -40,17 +45,17 @@ function Fields() {
 
         <div className="summary-item summary-green">
           <span>REGISTERED FIELDS</span>
-          <strong>2</strong>
+          <strong>{fields.length}</strong>
         </div>
 
         <div className="summary-item summary-blue">
           <span>TOTAL AREA</span>
-          <strong>4.0 <small>ha</small></strong>
+          <strong>{totalArea.toFixed(1)} <small>ha</small></strong>
         </div>
 
         <div className="summary-item summary-orange">
           <span>CURRENT CROPS</span>
-          <strong>2</strong>
+          <strong>{cropCount}</strong>
         </div>
 
       </section>
@@ -72,7 +77,7 @@ function Fields() {
           </div>
 
           <span className="field-count">
-            2 fields
+            {fields.length} {fields.length === 1 ? "field" : "fields"}
           </span>
 
         </div>
@@ -80,164 +85,89 @@ function Fields() {
 
         <div className="fields-grid">
 
-          {/* MAIN FIELD */}
-          <article className="field-large-card">
+          {fields.map((field, index) => (
+            <article className="field-large-card" key={field.id}>
 
-            <div className="field-card-top">
+              <div className="field-card-top">
 
-              <div className="field-color-tag tag-olive"></div>
+                <div
+                  className={`field-color-tag ${
+                    index % 2 === 0 ? "tag-olive" : "tag-blue"
+                  }`}
+                ></div>
 
-              <div className="field-card-title">
+                <div className="field-card-title">
 
-                <span>
-                  FIELD 01
-                </span>
+                  <span>
+                    FIELD {String(index + 1).padStart(2, "0")}
+                  </span>
 
-                <h3>
-                  Main Field
-                </h3>
+                  <h3>
+                    {field.name}
+                  </h3>
+
+                </div>
+
+                <button
+                  className="field-menu-button"
+                  onClick={() => navigate("/edit-field")}
+                >
+                  Edit
+                </button>
 
               </div>
 
-              <button
-                className="field-menu-button"
-                onClick={() => navigate("/edit-field")}
-              >
-                Edit
-              </button>
 
-            </div>
-
-
-            <div className="field-card-crop">
-              <strong>
-                Wheat
-              </strong>
-
-              <span>
-                Main crop
-              </span>
-            </div>
-
-
-            <div className="field-info-grid">
-
-              <div>
-                <span>
-                  AREA
-                </span>
-
+              <div className="field-card-crop">
                 <strong>
-                  2.5 ha
+                  {field.crop}
                 </strong>
-              </div>
-
-              <div>
-                <span>
-                  SOIL TYPE
-                </span>
-
-                <strong>
-                  Black Soil
-                </strong>
-              </div>
-
-            </div>
-
-
-            <div className="field-card-footer">
-
-              <button
-                onClick={() => navigate("/field-details")}
-                className="field-details-button"
-              >
-                View Field Details
-                <span>→</span>
-              </button>
-
-            </div>
-
-          </article>
-
-
-          {/* VEGETABLE FIELD */}
-          <article className="field-large-card">
-
-            <div className="field-card-top">
-
-              <div className="field-color-tag tag-blue"></div>
-
-              <div className="field-card-title">
 
                 <span>
-                  FIELD 02
+                  Main crop
                 </span>
+              </div>
 
-                <h3>
-                  Vegetable Field
-                </h3>
+
+              <div className="field-info-grid">
+
+                <div>
+                  <span>
+                    AREA
+                  </span>
+
+                  <strong>
+                    {field.area} ha
+                  </strong>
+                </div>
+
+                <div>
+                  <span>
+                    SOIL TYPE
+                  </span>
+
+                  <strong>
+                    {field.soil}
+                  </strong>
+                </div>
 
               </div>
 
-              <button
-                className="field-menu-button"
-                onClick={() => navigate("/edit-field")}
-              >
-                Edit
-              </button>
 
-            </div>
+              <div className="field-card-footer">
 
+                <button
+                  onClick={() => navigate(`/field-details?id=${field.id}`)}
+                  className="field-details-button"
+                >
+                  View Field Details
+                  <span>→</span>
+                </button>
 
-            <div className="field-card-crop">
-              <strong>
-                Tomato
-              </strong>
-
-              <span>
-                Main crop
-              </span>
-            </div>
-
-
-            <div className="field-info-grid">
-
-              <div>
-                <span>
-                  AREA
-                </span>
-
-                <strong>
-                  1.5 ha
-                </strong>
               </div>
 
-              <div>
-                <span>
-                  SOIL TYPE
-                </span>
-
-                <strong>
-                  Alluvial Soil
-                </strong>
-              </div>
-
-            </div>
-
-
-            <div className="field-card-footer">
-
-              <button
-                onClick={() => navigate("/field-details")}
-                className="field-details-button"
-              >
-                View Field Details
-                <span>→</span>
-              </button>
-
-            </div>
-
-          </article>
+            </article>
+          ))}
 
         </div>
 

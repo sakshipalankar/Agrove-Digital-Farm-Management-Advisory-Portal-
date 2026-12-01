@@ -1,7 +1,9 @@
+import { getProfile } from "../services/storage";
 import { useNavigate } from "react-router-dom";
 
 function Profile() {
   const navigate = useNavigate();
+  const profile = getProfile();
 
   return (
     <div className="profile-page">
@@ -45,17 +47,17 @@ function Profile() {
 
           <div className="profile-info-box">
             <span>FULL NAME</span>
-            <strong>Farmer</strong>
+            <strong>{profile.name}</strong>
           </div>
 
           <div className="profile-info-box">
             <span>EMAIL ADDRESS</span>
-            <strong>farmer@example.com</strong>
+            <strong>{profile.email}</strong>
           </div>
 
           <div className="profile-info-box">
             <span>PHONE NUMBER</span>
-            <strong>+91 XXXXX XXXXX</strong>
+            <strong>{profile.phone}</strong>
           </div>
 
           <div className="profile-info-box">

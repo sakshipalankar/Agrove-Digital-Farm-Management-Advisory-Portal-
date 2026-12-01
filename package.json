@@ -5,12 +5,6 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:backend": "npm --prefix backend run dev",
-    "start:backend": "npm --prefix backend start",
-    "test": "npm --prefix backend test",
-    "test:backend": "npm --prefix backend test",
-    "seed": "npm --prefix backend run seed",
-    "benchmark": "npm --prefix backend run benchmark",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"

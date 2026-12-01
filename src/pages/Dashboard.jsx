@@ -1,4 +1,7 @@
 import { useNavigate } from "react-router-dom";
+import CropAreaDonut from "../components/CropAreaDonut";
+import YieldSummary from "../components/YieldSummary";
+import { fieldsMock, harvestsMock } from "../data/mockData";
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -200,60 +203,7 @@ function Dashboard() {
 
           </div>
 
-
-          <div className="crop-content">
-
-            <div className="crop-circle">
-
-              <div className="crop-circle-inner">
-
-                <strong>
-                  4.0
-                </strong>
-
-                <span>
-                  total hectares
-                </span>
-
-              </div>
-
-            </div>
-
-
-            <div className="crop-legend">
-
-              <div className="crop-legend-item">
-
-                <div className="legend-name">
-                  <span className="legend-dot wheat-dot"></span>
-                  Wheat
-                </div>
-
-                <div>
-                  <strong>2.5 ha</strong>
-                  <small>62.5%</small>
-                </div>
-
-              </div>
-
-
-              <div className="crop-legend-item">
-
-                <div className="legend-name">
-                  <span className="legend-dot tomato-dot"></span>
-                  Tomato
-                </div>
-
-                <div>
-                  <strong>1.5 ha</strong>
-                  <small>37.5%</small>
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
+          <CropAreaDonut fields={fieldsMock} />
 
         </div>
 
@@ -367,6 +317,11 @@ function Dashboard() {
         </button>
 
       </section>
+
+
+      {/* ================= YIELD SUMMARY ================= */}
+
+      <YieldSummary fields={fieldsMock} harvests={harvestsMock} />
 
 
       {/* ================= BOTTOM ================= */}

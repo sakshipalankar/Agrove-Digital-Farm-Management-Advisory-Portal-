@@ -6239,3 +6239,244 @@ textarea::placeholder {
     width: 100%;
   }
 }
+/* =========================================
+   ADVISORY HUB PAGE
+========================================= */
+
+.advisory-page {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 42px 48px 65px;
+}
+
+.advisory-header {
+  margin-bottom: 30px;
+}
+
+.advisory-label {
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: var(--deep-auburn);
+}
+
+.advisory-header h1 {
+  margin: 0;
+  font-size: 46px;
+  line-height: 1.12;
+  font-weight: 600;
+  color: var(--dark-text);
+}
+
+.advisory-header h1 span {
+  display: block;
+  color: var(--deep-moss);
+}
+
+.advisory-header p {
+  max-width: 620px;
+  margin: 15px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted-text);
+}
+
+.advisory-main {
+  padding: 30px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+}
+
+.advisory-main-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 23px;
+  border-bottom: 1px solid var(--border);
+}
+
+.advisory-main-heading span {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  color: var(--deep-auburn);
+}
+
+.advisory-main-heading h2 {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--dark-text);
+}
+
+.advisory-select {
+  min-width: 220px;
+  padding: 12px 15px;
+  border: 1px solid var(--border);
+  background: #F8F0E5;
+  color: var(--dark-text);
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+}
+
+.advisory-select:focus {
+  border-color: var(--deep-moss);
+}
+
+.advisory-tags {
+  display: flex;
+  gap: 10px;
+  padding: 22px 0 4px;
+}
+
+.advisory-tag {
+  padding: 7px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.tag-crop {
+  background: var(--soft-olivine);
+  color: var(--deep-moss);
+}
+
+.tag-soil {
+  background: var(--soft-orange);
+  color: var(--deep-auburn);
+}
+
+.advisory-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  padding-top: 20px;
+}
+
+.advisory-card {
+  background: #F8F0E5;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.advisory-card img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.advisory-card-body {
+  padding: 22px 24px;
+}
+
+.advisory-card-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: var(--deep-auburn);
+}
+
+.advisory-card h3 {
+  margin: 0 0 10px;
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--dark-text);
+}
+
+.advisory-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted-text);
+}
+
+.advisory-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 45px 30px;
+  text-align: center;
+  background: var(--soft-orange);
+  border: 1px solid rgba(154, 63, 53, 0.18);
+  font-size: 14px;
+  color: var(--muted-text);
+}
+
+
+/* =========================================
+   YIELD SUMMARY + FEEDBACK
+========================================= */
+
+.yield-card {
+  margin-top: 22px;
+  background: var(--cream);
+}
+
+.yield-grid {
+  margin: 0;
+  padding: 0 30px 30px;
+}
+
+.yield-empty {
+  margin: 0;
+  padding: 0 30px 30px;
+  font-size: 14px;
+  color: var(--muted-text);
+}
+
+.feedback {
+  padding: 16px 0;
+  font-size: 14px;
+  color: var(--muted-text);
+}
+
+.feedback-error {
+  color: var(--deep-auburn);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 800px) {
+
+  .advisory-page {
+    padding: 34px 24px 50px;
+  }
+
+  .advisory-header h1 {
+    font-size: 39px;
+  }
+
+  .advisory-main {
+    padding: 24px;
+  }
+
+  .advisory-main-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .advisory-select {
+    width: 100%;
+  }
+
+  .advisory-list {
+    grid-template-columns: 1fr;
+  }
+
+  .yield-grid {
+    padding: 0 20px 24px;
+  }
+}

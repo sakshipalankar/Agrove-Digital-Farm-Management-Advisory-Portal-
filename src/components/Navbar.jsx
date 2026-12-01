@@ -1,7 +1,9 @@
 import { useNavigate } from "react-router-dom";
+import { getProfile } from "../services/storage";
 
 function Navbar() {
   const navigate = useNavigate();
+  const profile = getProfile();
 
   return (
     <header className="navbar">
@@ -16,7 +18,7 @@ function Navbar() {
       <div className="navbar-right">
 
         <div className="welcome-text">
-          Welcome back, <strong>Farmer</strong>
+          Welcome back, <strong>{profile.name}</strong>
         </div>
 
         <button
