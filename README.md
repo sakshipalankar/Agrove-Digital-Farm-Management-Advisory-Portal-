@@ -1,16 +1,26 @@
-# React + Vite
+# Agrove — Digital Farm Management & Advisory Portal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Full-stack MERN application organized into separate `frontend/` and `backend/` packages.
 
-Currently, two official plugins are available:
+## Project Structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- `backend/` — Node.js (ESM) + Express + MongoDB REST API (`/api/v1`)
+- `frontend/` — React + Vite client application
 
-## React Compiler
+## Running Locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. Start the Backend
+```bash
+cd backend
+npm install
+npm run dev
+```
+Runs on `http://localhost:5000` (auto-falls back to in-memory MongoDB and seeds demo data when local MongoDB is unavailable).
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 2. Start the Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Runs on `http://localhost:5173`.
