@@ -43,6 +43,16 @@ Seeded dev-only accounts (see `src/seeds/autoSeed.js` locally for credentials):
 - Advisor: `sunita.advisor@agrove.org`
 - Admin: `admin@agrove.org`
 
+### 6. Non-Destructive User Role CLI
+If an existing database already contains farmer accounts (so `autoSeedIfEmpty()` skips seeding) or you need to promote an account without wiping data, run:
+```bash
+npm run role -- --list
+npm run role -- admin@agrove.org admin
+npm run role -- sunita.advisor@agrove.org advisor
+# Optional password reset at the same time:
+npm run role -- admin@agrove.org admin --password YourNewPassword123!
+```
+
 ---
 
 ## Role-Based Access Control Matrix (NFR-03)

@@ -37,6 +37,12 @@ Runs on `http://localhost:5173` (Vite proxies `/api` to `127.0.0.1:5000`).
 ## Dev-Only Seeded Accounts
 In development (`NODE_ENV !== 'production'`), `backend/src/seeds/autoSeed.js` populates dev-only accounts (`ramesh.farmer@agrove.org`, `priya.farmer@agrove.org`, `sunita.advisor@agrove.org`, `admin@agrove.org`). Inspect `backend/src/seeds/autoSeed.js` locally for dev credentials; auto-seeding is disabled in production.
 
+If your database already contains accounts created via self-registration (which always sets `role: "farmer"`), promote an admin or advisor account non-destructively from `backend/`:
+```bash
+npm run role -- --list
+npm run role -- <email> <farmer|advisor|admin>
+```
+
 ## Production Deployment Notes
 - Set `NODE_ENV=production`.
 - Set a strong non-default `JWT_SECRET` (startup fails if missing or left as the dev default).
